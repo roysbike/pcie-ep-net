@@ -13,9 +13,10 @@ The implementation is called **openmiop** (interface `omi0`, on-wire magic
 and contains no Mixtile code or firmware. License: GPL-2.0-or-later
 ([LICENSE](LICENSE)).
 
-**Current release: [v0.7.1](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.1)**
-(2026-10-31), part of OpenMIOP Stack v0.7.1.
-Release notes: [v0.7.1](docs/release-notes/v0.7.1.md) ·
+**Current release: [v0.7.2](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.2)**
+(2026-11-29), part of OpenMIOP Stack v0.7.2.
+Release notes: [v0.7.2](docs/release-notes/v0.7.2.md) ·
+[v0.7.1](docs/release-notes/v0.7.1.md) ·
 [v0.7.0](docs/release-notes/v0.7.0.md) ·
 [v0.6.1](docs/release-notes/v0.6.1.md) · [CHANGELOG.md](CHANGELOG.md).
 
@@ -42,13 +43,13 @@ Mixtile ships the Cluster Box with its own BMC firmware and its own blade
 network driver (MIOP). The **OpenMIOP Stack** is an independent, open
 replacement made of three repositories that are released together:
 
-| Repository | What it gives you | Stack v0.7.1 |
+| Repository | What it gives you | Stack v0.7.2 |
 | --- | --- | --- |
-| **pcie-ep-net** (this one) | the blade driver `openmiop-ep` (`omi0`), the BMC module `omi-rc`, the Blade 3 board modules | [v0.7.1](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.1) |
-| [mixtile-talos](https://github.com/roysbike/mixtile-talos) | Talos Linux (Kubernetes) for Blade 3 with openmiop built in | [v0.7.1](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.1) (Talos v1.14.4) |
-| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt for the BMC: blade power and consoles, the BMC side of openmiop, the cluster's network edge, web UI, updates | [v0.4.3](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.3) (OpenWrt 25.12.6) |
+| **pcie-ep-net** (this one) | the blade driver `openmiop-ep` (`omi0`), the BMC module `omi-rc`, the Blade 3 board modules | [v0.7.2](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.2) |
+| [mixtile-talos](https://github.com/roysbike/mixtile-talos) | Talos Linux (Kubernetes) for Blade 3 with openmiop built in | [v0.7.2](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.2) (Talos v1.14.5) |
+| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt for the BMC: blade power and consoles, the BMC side of openmiop, the cluster's network edge, web UI, updates | [v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5) (OpenWrt 25.12) |
 
-Protocol of Stack v0.7.1: OpenMIOP v4 framing between blades with the
+Protocol of Stack v0.7.2: OpenMIOP v4 framing between blades with the
 per-connection features RX doorbell, multiqueue and checksum offload;
 push mode, gateway pull and zero-copy towards the BMC.
 
@@ -143,17 +144,17 @@ Full description (BAR layout, control plane, memory ordering, L2):
 | --- | --- |
 | Chassis | Mixtile Cluster Box (ASM2824 switch, MT7620A BMC), 4 slots |
 | Blade | Mixtile Blade 3 (RK3588), link Gen3 x2 to the switch |
-| Blade OS, tested on hardware | Talos v1.14.4 (kernel 6.18.57-talos) via [mixtile-talos](https://github.com/roysbike/mixtile-talos), the reference platform; Debian 12 with the Mixtile vendor kernel 6.1.99 (tested with v0.1) |
+| Blade OS, tested on hardware | Talos v1.14.5 (kernel 6.18.58-talos) via [mixtile-talos](https://github.com/roysbike/mixtile-talos), the reference platform; Debian 12 with the Mixtile vendor kernel 6.1.99 (tested with v0.1) |
 | Blade OS, built in CI | DKMS package on Debian 12/13 and Ubuntu 22.04 (HWE)/24.04/26.04 arm64 kernels, and on [Mixtile OS](https://docs.mixtile.com/blade-3/download/) Ubuntu 26.04 (vendor kernel 6.1.172, headers and device tree from the released image; not run on hardware yet); any kernel 6.1 or newer with its headers. RX interrupts need Linux 6.10+ (older kernels poll) |
 | Device tree | `pcie@fe150000` as PCIe endpoint: `openmiop,rk3588-pcie-ep` (mixtile-talos) or `mixtile,miop-ep-rk3588` (older Mixtile U-Boot; on Mixtile OS the overlay of the DKMS package) |
-| BMC | ClusterBox firmware v0.4.3 (OpenWrt 25.12.6, Linux 6.12) or v0.3.0 (OpenWrt 23.05, Linux 5.15) with `omi-rc` built in |
+| BMC | ClusterBox firmware v0.4.5 (OpenWrt 25.12, Linux 6.12) or v0.3.0 (OpenWrt 23.05, Linux 5.15) with `omi-rc` built in |
 
 ## Install
 
 ### 1. The BMC
 
 Install the ClusterBox firmware
-[v0.4.3](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.3).
+[v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5).
 It loads `omi-rc` at boot (`kmod-omi-rc`) and falls back to the helper
 (`openmiop` package). Nothing else is needed on the BMC.
 
@@ -167,8 +168,8 @@ Use the release asset `openmiop-<version>-clusterbox-bmc-mipsel.tar.gz`
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
-tar xzf openmiop-0.7.1-clusterbox-bmc-mipsel.tar.gz
-cd openmiop-0.7.1-clusterbox-bmc-mipsel
+tar xzf openmiop-0.7.2-clusterbox-bmc-mipsel.tar.gz
+cd openmiop-0.7.2-clusterbox-bmc-mipsel
 scp -O openmiop-rc openmiop.init root@<bmc>:/tmp/
 ssh root@<bmc> 'cp /tmp/openmiop-rc /usr/bin/openmiop-rc && chmod 755 /usr/bin/openmiop-rc &&
   cp /tmp/openmiop.init /etc/init.d/openmiop && chmod 755 /etc/init.d/openmiop &&
@@ -181,7 +182,7 @@ overlay can drop the execute bit. Log: `/tmp/openmiop-rc.log`.
 
 ### 2. The blades: Talos
 
-Use the [mixtile-talos v0.7.1](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.1)
+Use the [mixtile-talos v0.7.2](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.2)
 image or installer. The module and the board modules are built in as a
 system extension; nothing has to be compiled. The mixtile-talos README
 has the machine configuration (`LinkAliasConfig` for `omi0`, address)
@@ -190,7 +191,7 @@ and the upgrade procedure.
 ### 2. The blades: Debian or Ubuntu
 
 Install the DKMS package from the
-[release](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.1).
+[release](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.2).
 DKMS builds the module for the running kernel (its headers must be
 installed; on the Mixtile Debian 12 image the package finds
 `/usr/src/linux-headers-6.1-rockchip` by itself).
@@ -219,7 +220,7 @@ log after the first reboot: `fdtoverlays` must be applied (`cat
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
-sudo apt install ./openmiop-dkms_0.7.1_all.deb
+sudo apt install ./openmiop-dkms_0.7.2_all.deb
 echo 10.20.0.<N>/24 | sudo tee /etc/openmiop.addr    # one address per blade; .1 is the BMC
 sudo reboot
 ```

@@ -5,6 +5,12 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-11-29
+
+Packaging only: the DKMS package on Mixtile OS. The blade driver
+`openmiop-ep`, the board modules, `omi-rc` and protocol v4 are unchanged;
+v0.7.2 blades work with v0.7.1, v0.7.0 and v0.6 blades.
+
 ### Added
 
 - openmiop-dkms on Mixtile OS (github.com/mixtile-rockchip/mixtile-os,
