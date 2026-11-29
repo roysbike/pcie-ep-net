@@ -47,7 +47,7 @@ replacement made of three repositories that are released together:
 | --- | --- | --- |
 | **pcie-ep-net** (this one) | the blade driver `openmiop-ep` (`omi0`), the BMC module `omi-rc`, the Blade 3 board modules | [v0.7.2](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.2) |
 | [mixtile-talos](https://github.com/roysbike/mixtile-talos) | Talos Linux (Kubernetes) for Blade 3 with openmiop built in | [v0.7.2](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.2) (Talos v1.14.5) |
-| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt for the BMC: blade power and consoles, the BMC side of openmiop, the cluster's network edge, web UI, updates | [v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5) (OpenWrt 25.12) |
+| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt for the BMC: blade power and consoles, the BMC side of openmiop, the cluster's network edge, web UI, updates | [v0.4.6](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.6) (OpenWrt 25.12) |
 
 Protocol of Stack v0.7.2: OpenMIOP v4 framing between blades with the
 per-connection features RX doorbell, multiqueue and checksum offload;
@@ -147,14 +147,14 @@ Full description (BAR layout, control plane, memory ordering, L2):
 | Blade OS, tested on hardware | Talos v1.14.5 (kernel 6.18.58-talos) via [mixtile-talos](https://github.com/roysbike/mixtile-talos), the reference platform; Debian 12 with the Mixtile vendor kernel 6.1.99 (tested with v0.1) |
 | Blade OS, built in CI | DKMS package on Debian 12/13 and Ubuntu 22.04 (HWE)/24.04/26.04 arm64 kernels, and on [Mixtile OS](https://docs.mixtile.com/blade-3/download/) Ubuntu 26.04 (vendor kernel 6.1.172, headers and device tree from the released image; not run on hardware yet); any kernel 6.1 or newer with its headers. RX interrupts need Linux 6.10+ (older kernels poll) |
 | Device tree | `pcie@fe150000` as PCIe endpoint: `openmiop,rk3588-pcie-ep` (mixtile-talos) or `mixtile,miop-ep-rk3588` (older Mixtile U-Boot; on Mixtile OS the overlay of the DKMS package) |
-| BMC | ClusterBox firmware v0.4.5 (OpenWrt 25.12, Linux 6.12) or v0.3.0 (OpenWrt 23.05, Linux 5.15) with `omi-rc` built in |
+| BMC | ClusterBox firmware v0.4.6 (OpenWrt 25.12, Linux 6.12) or v0.3.0 (OpenWrt 23.05, Linux 5.15) with `omi-rc` built in |
 
 ## Install
 
 ### 1. The BMC
 
 Install the ClusterBox firmware
-[v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5).
+[v0.4.6](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.6).
 It loads `omi-rc` at boot (`kmod-omi-rc`) and falls back to the helper
 (`openmiop` package). Nothing else is needed on the BMC.
 

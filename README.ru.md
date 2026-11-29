@@ -47,7 +47,7 @@ Mixtile поставляет Cluster Box со своей прошивкой BMC 
 | --- | --- | --- |
 | **pcie-ep-net** (этот) | драйвер блейда `openmiop-ep` (`omi0`), модуль BMC `omi-rc`, модули платы Blade 3 | [v0.7.2](https://github.com/roysbike/pcie-ep-net/releases/tag/v0.7.2) |
 | [mixtile-talos](https://github.com/roysbike/mixtile-talos) | Talos Linux (Kubernetes) для Blade 3 со встроенным openmiop | [v0.7.2](https://github.com/roysbike/mixtile-talos/releases/tag/v0.7.2) (Talos v1.14.5) |
-| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt для BMC: питание и консоли блейдов, сторона BMC в openmiop, сетевой край кластера, веб-интерфейс, обновления | [v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5) (OpenWrt 25.12) |
+| [mixtile-clusterbox-mt7620a-openwrt](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt) | OpenWrt для BMC: питание и консоли блейдов, сторона BMC в openmiop, сетевой край кластера, веб-интерфейс, обновления | [v0.4.6](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.6) (OpenWrt 25.12) |
 
 Протокол Stack v0.7.2: кадры OpenMIOP v4 между блейдами с возможностями,
 которые согласуются для каждого соединения (RX doorbell, несколько
@@ -150,14 +150,14 @@ Mixtile поставляет Cluster Box со своей прошивкой BMC 
 | ОС блейда, проверено на железе | Talos v1.14.5 (ядро 6.18.58-talos) через [mixtile-talos](https://github.com/roysbike/mixtile-talos), основная платформа; Debian 12 с ядром Mixtile 6.1.99 (проверено с v0.1) |
 | ОС блейда, сборка в CI | DKMS-пакет на ядрах Debian 12/13 и Ubuntu 22.04 (HWE)/24.04/26.04 arm64, а также на [Mixtile OS](https://docs.mixtile.com/blade-3/download/) Ubuntu 26.04 (vendor-ядро 6.1.172, заголовки и device tree из выпущенного образа; на железе ещё не запускался); любое ядро 6.1+ с заголовками. Прерываниям RX нужен Linux 6.10+ (на старых ядрах опрос) |
 | Device tree | `pcie@fe150000` в режиме PCIe endpoint: `openmiop,rk3588-pcie-ep` (mixtile-talos) или `mixtile,miop-ep-rk3588` (U-Boot Mixtile) |
-| BMC | прошивка ClusterBox v0.4.5 (OpenWrt 25.12, Linux 6.12) или v0.3.0 (OpenWrt 23.05, Linux 5.15) со встроенным `omi-rc` |
+| BMC | прошивка ClusterBox v0.4.6 (OpenWrt 25.12, Linux 6.12) или v0.3.0 (OpenWrt 23.05, Linux 5.15) со встроенным `omi-rc` |
 
 ## Установка
 
 ### 1. BMC
 
 Установите прошивку ClusterBox
-[v0.4.5](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.5).
+[v0.4.6](https://github.com/roysbike/mixtile-clusterbox-mt7620a-openwrt/releases/tag/v0.4.6).
 Она загружает `omi-rc` при старте (`kmod-omi-rc`), а если не вышло —
 запускает помощник (пакет `openmiop`). Больше на BMC ничего не нужно.
 
